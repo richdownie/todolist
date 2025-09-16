@@ -27,8 +27,14 @@ This is a multi-platform SwiftUI application with the following structure:
 
 ### Key Files
 - `todolist/todolistApp.swift`: App entry point with @main struct
-- `todolist/ContentView.swift`: Main SwiftUI view (currently displays "Hello, world!")
+- `todolist/ContentView.swift`: Main SwiftUI view containing todo list functionality with TodoItem model and CRUD operations
 - `todolist/Assets.xcassets/`: App icons and color assets
+
+### Application Features
+- Todo list with add/delete functionality
+- UI uses accessibility identifiers for testing
+- TodoItem model with id, title, completion status, and creation timestamp
+- SwiftUI List-based interface with navigation
 
 ### Platform Support
 The app is configured to support:

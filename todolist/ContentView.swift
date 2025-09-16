@@ -19,7 +19,7 @@ struct ContentView: View {
     @State private var newTodoText = ""
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 HStack {
                     TextField("Add new todo...", text: $newTodoText)

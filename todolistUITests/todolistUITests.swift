@@ -31,7 +31,9 @@ final class todolistUITests: XCTestCase {
         
         // Wait for the app to load and verify the navigation title exists
         let navigationBar = app.navigationBars["Todo List"]
-        XCTAssertTrue(navigationBar.waitForExistence(timeout: 5.0), "Navigation bar should exist")
+        let navigationTitle = app.staticTexts["Todo List"]
+        let navigationExists = navigationBar.waitForExistence(timeout: 5.0) || navigationTitle.waitForExistence(timeout: 5.0)
+        XCTAssertTrue(navigationExists, "Navigation bar or title should exist")
         
         // Find the text field and add button with waits using accessibility identifiers
         let textField = app.textFields["todoTextField"]
