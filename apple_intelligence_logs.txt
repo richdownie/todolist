@@ -1,0 +1,117 @@
+# Apple Intelligence and Simulator Logs During Swift Testing
+
+## Overview
+
+Apple Intelligence can inspect simulator logs while Swift tests run, with specific capabilities and requirements introduced through the Foundation Models framework in 2025.
+
+## Foundation Models Framework (2025)
+
+### Key Capabilities
+- **Direct Access**: Developers get direct access to on-device Apple Intelligence models through the Foundation Models framework
+- **Simulator Support**: Works in iPhone and visionPro simulators when development machine meets requirements
+- **Swift Integration**: Native Swift support with as few as three lines of code for basic implementation
+
+### Framework Features
+- **Guided Generation**: Constrained tool calling and LoRA adapter fine-tuning
+- **Stateful Sessions**: On-device general-purpose model with session management
+- **Specialized Adapters**: Built-in content-tagging adapter for tag generation, entity extraction, and topic detection
+- **Session Transcripts**: Complete logs of all prompts and responses for debugging purposes
+
+## Requirements and Limitations
+
+### Hardware/Software Requirements
+- **Apple Intelligence-enabled devices** in supported regions only
+- **Latest macOS** with Apple Intelligence enabled on development machine
+- **Compatible Simulators**: iPhone and visionPro simulators supported
+
+### Availability
+- **Beta Access**: Available through Apple Developer Program
+- **Public Release**: Planned for iOS 26 and related software updates (September 2025)
+- **Platform Support**: macOS, iOS, iPadOS, and visionOS
+
+## Debugging and Logging Capabilities
+
+### Foundation Models Debugging
+- **Error Types**: Specific errors including guardrail violation, unsupported language, context window exceeded
+- **Availability Checking**: Real-time availability status with detailed reasons for unavailability
+- **Development Overrides**: Foundation Models Availability override in development schemes for testing scenarios
+- **Session Monitoring**: Complete transcript logging for debugging and UI display
+
+### Error Handling Best Practices
+```
+To check model availability:
+- Access the availability property on SystemLanguageModel
+- Handle unavailable cases with appropriate UI adjustments
+- Implement proper error handling for guardrail violations and context limits
+```
+
+## Traditional Simulator Logging Methods
+
+### Console Access Methods
+1. **Console Application**: Mac app showing system and app logs from connected devices/simulators
+2. **Terminal Commands**:
+   - `tail -f /var/log/system.log`
+   - `xcrun simctl spawn booted log stream --level=debug`
+3. **Xcode Debugger**: Integrated debugging with console output, breakpoints, and variable inspection
+4. **Simulator Debug Menu**: Access to debugging tools and system logs
+
+### Log File Locations
+- System logs: `~/Library/Logs/iOS Simulator/<sim-version>/system.log`
+- Use `xcrun simctl` for officially supported command-line simulator operations
+
+## Swift Testing Integration
+
+### Framework Compatibility
+- **Swift Testing Framework**: Works alongside existing XCTest for incremental migration
+- **Xcode 26 Integration**: AI-powered debugging assistance and error analysis
+- **ChatGPT Integration**: Advanced debugging suggestions and natural language explanations
+
+### Testing Capabilities
+- **UI Testing**: Enhanced code generation for UI automation recording
+- **Rapid Prototyping**: Advanced debugging tools with scenario simulation
+- **Log Analysis**: Real-time log inspection during test execution
+
+## Xcode 26 AI-Powered Development
+
+### Intelligence Features
+- **Large Language Model Integration**: Direct connection to ChatGPT and other LLMs
+- **Smart Code Completion**: AI-enhanced code suggestions and completions
+- **Debugging Assistance**: Intelligent error analysis and fix suggestions
+- **Documentation Generation**: Automated inline documentation and test generation
+
+### Performance Improvements
+- **Download Size**: 24% smaller due to Intel support removal from Simulator runtimes
+- **Text Input**: Up to 50% improvement in complex expressions
+- **Workspace Loading**: 40% performance boost
+
+## Privacy and Performance Considerations
+
+### On-Device Processing
+- **Privacy Protection**: AI inference runs on-device, protecting user privacy
+- **No Usage Fees**: Free model execution without per-request charges
+- **Offline Availability**: Models work without internet connection
+
+### Development Benefits
+- **Cost-Effective**: No cloud service fees for AI model usage
+- **Real-Time Debugging**: Immediate feedback without network latency
+- **Comprehensive Logging**: Full session transcripts for thorough debugging
+
+## Best Practices for Development
+
+### Debugging Workflow
+1. Enable Foundation Models framework in your project
+2. Implement proper availability checking before model calls
+3. Handle errors gracefully with user-friendly messaging
+4. Use session transcripts for debugging and optimization
+5. Test availability scenarios using development overrides
+
+### Testing Strategy
+- Combine Swift Testing with traditional XCTest for comprehensive coverage
+- Utilize Xcode 26's AI-powered debugging for faster issue resolution
+- Leverage simulator logging for real-time test monitoring
+- Implement proper error handling for Apple Intelligence features
+
+---
+
+*Last Updated: September 2025*
+*Source: Apple Developer Documentation, WWDC 2025, Foundation Models Framework*
