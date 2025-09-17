@@ -33,13 +33,13 @@ This is a multi-platform SwiftUI application with the following structure:
 ### Application Features
 - Todo list with add/delete functionality
 - UI uses accessibility identifiers for testing
-- TodoItem model with id, title, completion status, and creation timestamp
+- TodoItem model with id, title, isCompleted flag (currently unused), and creation timestamp
 - SwiftUI List-based interface with navigation
 
 ### Platform Support
 The app is configured to support:
 - iOS 18.0+ (iPhone/iPad)
-- macOS 15.6+
+- macOS 15.0+
 - visionOS 2.0+
 
 ### Build Configuration
