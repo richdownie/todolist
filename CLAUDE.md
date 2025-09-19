@@ -12,9 +12,14 @@ This is a SwiftUI iOS application built with Xcode. Use the following commands f
 - Open in Xcode: `open todolist.xcodeproj` - Launch Xcode IDE
 
 ### Testing
-- `xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 15'` - Run all tests
-- `xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 15' -only-testing:todolistTests` - Run unit tests only
-- `xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 15' -only-testing:todolistUITests` - Run UI tests only
+**Note: To make tests visible, boot the simulator first then run tests on the same device:**
+
+- `xcrun simctl boot 'iPhone 16 Plus' && xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 16 Plus,OS=26.0'` - Run all tests (with visible simulator)
+- `xcrun simctl boot 'iPhone 16 Plus' && xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 16 Plus,OS=26.0' -only-testing:todolistTests` - Run unit tests only (with visible simulator)
+- `xcrun simctl boot 'iPhone 16 Plus' && xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 16 Plus,OS=26.0' -only-testing:todolistUITests` - Run UI tests only (with visible simulator)
+
+**Individual Test Examples:**
+- `xcrun simctl boot 'iPhone 16 Plus' && xcodebuild test -project todolist.xcodeproj -scheme todolist -destination 'platform=iOS Simulator,name=iPhone 16 Plus,OS=26.0' -only-testing:todolistUITests/todolistUITests/testAddAndDeleteTodo` - Run specific UI test
 
 ## Project Architecture
 
