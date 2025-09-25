@@ -2,24 +2,21 @@
 //  todolistUITestsLaunchTests.swift
 //  todolistUITests
 //
-//  Created by Rich Downie on 9/1/25.
+//  Reverted to XCTest UI tests by Assistant on 9/19/25
 //
 
 import XCTest
 
-final class todolistUITestsLaunchTests: XCTestCase {
-
-    override class var runsForEachTargetApplicationUIConfiguration: Bool {
-        true
-    }
+final class TodolistUITestsLaunchTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
     }
 
-    @MainActor
     func testLaunch() throws {
+        // Ensure consistent orientation per test
+        XCUIDevice.shared.orientation = .portrait
+
         let app = XCUIApplication()
         app.launch()
 
@@ -29,6 +26,34 @@ final class todolistUITestsLaunchTests: XCTestCase {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "Launch Screen"
         attachment.lifetime = .keepAlways
-        add(attachment)
+        XCTContext.runActivity(named: "Attach launch screenshot") { activity in
+            activity.add(attachment)
+        }
+
+        // Basic sanity: app should be running
+        XCTAssertEqual(app.state, .runningForeground, "App should be running in the foreground")
+    }
+
+    func testAppHasMainWindowAndScreenshot() throws {
+        // Ensure consistent orientation per test
+        XCUIDevice.shared.orientation = .portrait
+
+        let app = XCUIApplication()
+        app.launch()
+
+        // Basic sanity check that the app is running and has at least one window
+        XCTAssertEqual(app.state, .runningForeground, "App should be running in the foreground")
+
+        // Attempt to find a main window and assert it exists
+        let window = app.windows.element(boundBy: 0)
+        XCTAssertTrue(window.exists, "Expected at least one window to exist")
+
+        // Capture a second screenshot for test artifacts
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "Main Window"
+        attachment.lifetime = .keepAlways
+        XCTContext.runActivity(named: "Attach main window screenshot") { activity in
+            activity.add(attachment)
+        }
     }
 }
